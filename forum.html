@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body{
+    margin: 0px auto;
+    padding: 0px;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  .janelao{
+    background-color: #c9c5bc;
+  }
+  #fecharjanela{
+    background-color: red;
+    border-radius: 4px;
+    color: white;
+    cursor: pointer;
+
+    &:hover{
+      background-color: rgb(163, 12, 12);
+    }
+
+  }
+  .janela{
+    background-color: #E8E6E1;
+  }
+  header{
+    text-align: center;
+    background-color: #8c8478;
+    width: 100%;
+    color: whitesmoke;
+    padding: 14px 0;
+    
+    h2{
+      margin:0;
+    }
+  }
+  h2{
+    font-family: cambria;
+  }
+  p{
+    font-family: sans-serif;
+  }
+  .janela{
+    text-align: center;
+  }
+  #botaozin{
+    border-radius: 4px;
+    height: 30px;
+    cursor: pointer;
+
+    &:hover{
+      background-color: #c3beb5;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+  <div class="futebol">
+<h2>forum de futebol</h2>
+  </div>
+</header>
+<div class="janela">
+  <h2>faça um cadastro grátis</h2>
+  <label for="digitar o nome" id="names"> nome:</label>
+  <input type="text" id="nome" name="nome">
+  <h3> escolha o seu time</h3>
+  <input type="radio" id="flamengo" name="time" value="1">
+  <label for="opc1">flamengo</label>
+  <input type="radio" id="vasco" name="time" value="2">
+  <label for="opc2"> vasco</label>
+
+  <input type="radio" id="cruzeiro" name="time" value="3">
+  <label for="opc3">cruzeiro</label>
+  <input type="radio" id="gremio" name="time" value="4">
+  <label for="opc4">gremio</label>
+   <br>
+   <br>
+   <input type="radio" id="inter" name="time" value="5">
+  <label for="opc5">inter</label>
+ 
+  <input type="radio" id="atletico mineiro" name="time" value="6">
+  <label for="opc6">atletico mineiro</label>
+  <input type="radio" id="atletico paranaense" name="time" value="7">
+  <label for="opc7">atletico paranaense</label>
+  <input type="radio" id="fluminense" name="time" value="8">
+  <label for="opc8">fluminense</label>
+   <br>
+   <br>
+  <input type="radio" id="botafogo" name="time" value="9">
+  <label for="opc9">botafogo</label>
+  <input type="radio" id="palmeiras" name="time" value="10">
+  <label for="opc10">palmeiras</label>
+    <input type="radio" id="santos" name="time" value="11">
+  <label for="opc11">santos</label>
+  <br>
+  <br>
+  <br>
+  <button command="show-modal" commandfor="minhaja" type="button" id="botaozin" onclick="enviar()" >fazer cadastro</button>
+</div>
+
+  <dialog id="minhaja">
+    <div class="janelao">
+    <h3>cadastro feito com sucesso</h3>
+    <p>seu nome é</p> <p id="nominho"></p>
+    <br>
+    <br>
+    <button id="fecharjanela">Fechar</button>
+    </div>
+  </dialog>
+
+<textarea id="comentario" placeholder="digite seu comentário"></textarea>
+<script>
+  const express = require('express');
+  const app = express ();
+
+  //app.get("/", async (req,res)=>{
+   // res.send("pá")
+  //})
+  app.listen(8080, ()=>{
+    console.log("servidor criado na porta 8080")
+  })
+  const sequelize = require('sequelize')
+  const sequelize = new sequelize("forum","root","1234567"{
+    host: 'localhost',
+    dialect: 'mysql'
+
+  });
+
+  module.exports = sequelize;
+
+   const db = require('./db');
+
+  const user = db.define('users',{
+    id:{
+      type: sequelize.INTEGER,autoIncrement:true,
+      allowNull: false,
+      primarykey: true
+
+    },
+    nome:{
+      type:sequelize.STRING,
+      allowNull:false
+    },
+    time:{
+      type:sequelize.STRING,
+      allowNull:false
+    }
+    
+  })
+  function enviar(){
+   let vasco = document.getElementById("vasco").value
+   let gremio = document.getElementById("gremio").value 
+   let santos = document.getElementById("santos").value 
+   let flamengo = document.getElementById("flamengo").value 
+   let palmeiras = document.getElementById("palmeiras").value 
+   let botafogo = document.getElementById("botafogo").value
+   let fluminense = document.getElementById("fluminense").value
+   let atletico = document.getElementById("atletico mineiro").value  
+   let atleticoM = document.getElementById("atletico paranaense").value  
+   let inter = document.getElementById("inter").value 
+   let cruzeiro = document.getElementById("cruzeiro").value
+   let nome = document.getElementById("nome").value
+   let botaoz = document.getElementById("botaozin")
+   let janelinha = document.getElementById("minhaja")
+   let fecharbotao = document.getElementById("fecharjanela")
+
+   const selecionado = document.querySelector('input[name="time"]:checked');
+
+   if(selecionado){
+    console.log("valor(value):",selecionado.value)
+    console.log("ID do input:", selecionado.id);
+   }else{
+    console.log("nenhum time selecionado");
+   }
+   janelinha.showModal();
+
+    fecharbotao.addEventListener("click", () =>{
+      janelinha.close();
+    }
+  )
+
+  }
+</script>
+</div>
+
+</body>
+</html>
